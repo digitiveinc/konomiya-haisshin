@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <title>Soccer Overlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Score Bug -->
+  <div id="scorebug" class="scorebug">
+    <div class="scorebug__home">
+      <div class="scorebug__logo">
+        <img id="home-logo" src="/assets/home.png" alt="">
+      </div>
+      <div class="scorebug__team-name" id="home-name">HOME</div>
+      <div class="scorebug__score" id="home-score">0</div>
+    </div>
+    <div class="scorebug__center">
+      <div class="scorebug__period" id="period">1ST</div>
+      <div class="scorebug__time" id="time">00:00</div>
+    </div>
+    <div class="scorebug__away">
+      <div class="scorebug__score" id="away-score">0</div>
+      <div class="scorebug__team-name" id="away-name">AWAY</div>
+      <div class="scorebug__logo">
+        <img id="away-logo" src="/assets/away.png" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- Goal Overlay -->
+  <div id="goal-overlay" class="goal-overlay hidden">
+    <div class="goal-overlay__text">GOAL</div>
+    <div class="goal-overlay__team" id="goal-team"></div>
+  </div>
+
+  <!-- Mode Overlays -->
+  <div id="waiting-overlay" class="mode-overlay hidden">
+    <div class="waiting">
+      <div class="waiting__team waiting__team--home">
+        <img class="waiting__logo" id="waiting-home-logo" src="" alt="">
+        <div class="waiting__name" id="waiting-home-name"></div>
+      </div>
+      <div class="waiting__vs">VS</div>
+      <div class="waiting__team waiting__team--away">
+        <img class="waiting__logo" id="waiting-away-logo" src="" alt="">
+        <div class="waiting__name" id="waiting-away-name"></div>
+      </div>
+    </div>
+  </div>
+  <div id="halftime-overlay" class="mode-overlay hidden">
+    <div class="mode-overlay__text">HALF TIME</div>
+  </div>
+  <div id="fulltime-overlay" class="mode-overlay hidden">
+    <div class="mode-overlay__text">FULL TIME</div>
+    <div class="fulltime">
+      <div class="fulltime__names">
+        <div class="fulltime__name" id="fulltime-home-name"></div>
+        <div class="fulltime__name-spacer"></div>
+        <div class="fulltime__name" id="fulltime-away-name"></div>
+      </div>
+      <div class="fulltime__scores">
+        <div class="fulltime__score" id="fulltime-home-score"></div>
+        <div class="fulltime__separator">-</div>
+        <div class="fulltime__score" id="fulltime-away-score"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "soccer-broadcast-overlay",
+  "version": "1.0.0",
+  "description": "サッカー配信用スコアバグ・タイマーオーバーレイシステム（OBS対応）",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "keywords": [
+    "obs",
+    "overlay",
+    "soccer",
+    "broadcast"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.2.1",
+    "ws": "^8.19.0"
+  }
+}

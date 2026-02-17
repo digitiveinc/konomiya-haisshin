@@ -1,0 +1,407 @@
+/* ============================================================
+   Base
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: #0f0f23;
+  color: #e0e0e0;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #2a2a4a;
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 13px;
+  margin-bottom: 14px;
+  color: #8888aa;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Connection Status */
+.status {
+  padding: 5px 14px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.status--connected {
+  background: #2ecc71;
+  color: #000;
+}
+
+.status--disconnected {
+  background: #e74c3c;
+  color: #fff;
+}
+
+/* ============================================================
+   Panel Grid
+   ============================================================ */
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 860px;
+}
+
+.panel {
+  background: #16213e;
+  border-radius: 10px;
+  padding: 18px;
+  border: 1px solid #1e2d50;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.08s, box-shadow 0.12s;
+  color: #000;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--plus {
+  background: #2ecc71;
+  font-size: 22px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+.btn--minus {
+  background: #e74c3c;
+  color: #fff;
+  font-size: 22px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+.btn--start {
+  background: #2ecc71;
+  flex: 1;
+}
+
+.btn--stop {
+  background: #f39c12;
+  flex: 1;
+}
+
+.btn--reset {
+  background: #7f8c8d;
+  color: #fff;
+  flex: 1;
+}
+
+.btn--period {
+  background: #34495e;
+  color: #ccc;
+  flex: 1;
+  padding: 10px 16px;
+}
+
+.btn--period.active {
+  background: #9b59b6;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(155, 89, 182, 0.4);
+}
+
+.btn--mode {
+  background: #34495e;
+  color: #ccc;
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.btn--mode.active {
+  background: #3498db;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(52, 152, 219, 0.4);
+}
+
+.btn--goal-home {
+  background: #0033cc;
+  color: #fff;
+  flex: 1;
+}
+
+.btn--goal-away {
+  background: #cc0000;
+  color: #fff;
+  flex: 1;
+}
+
+.btn--apply {
+  background: #3498db;
+  color: #fff;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.btn--danger {
+  background: #e74c3c;
+  color: #fff;
+}
+
+/* ============================================================
+   Score Section
+   ============================================================ */
+.score-controls {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+}
+
+.team-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.team-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #aaa;
+}
+
+.score-buttons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.score-display {
+  font-size: 52px;
+  font-weight: 700;
+  min-width: 60px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.shortcut-hint {
+  font-size: 11px;
+  color: #666;
+}
+
+/* ============================================================
+   Timer Section
+   ============================================================ */
+.timer-adjust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.timer-display {
+  font-size: 52px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  min-width: 160px;
+}
+
+.btn--adjust {
+  background: #2a2a4a;
+  color: #aaa;
+  padding: 6px 10px;
+  font-size: 11px;
+  border-radius: 4px;
+}
+
+.btn--adjust:hover {
+  background: #3a3a5a;
+  color: #fff;
+}
+
+.timer-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* ============================================================
+   Period / Mode / Goal Buttons
+   ============================================================ */
+.period-buttons,
+.mode-buttons,
+.goal-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* ============================================================
+   Team Settings
+   ============================================================ */
+.team-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.team-setting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.team-setting label {
+  font-size: 13px;
+  font-weight: 700;
+  min-width: 44px;
+  color: #aaa;
+}
+
+.team-setting input[type="text"] {
+  flex: 1;
+  padding: 7px 10px;
+  background: #1a1a3e;
+  border: 1px solid #2a2a5a;
+  border-radius: 4px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.team-setting input[type="color"] {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Logo upload */
+.logo-preview {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #1a1a3e;
+  border: 1px solid #2a2a5a;
+}
+
+.file-input {
+  display: none;
+}
+
+.btn--file {
+  background: #34495e;
+  color: #ccc;
+  padding: 6px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  background: transparent;
+}
+
+/* ============================================================
+   Logo Size Controls
+   ============================================================ */
+.size-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.size-control label {
+  font-size: 13px;
+  font-weight: 700;
+  min-width: 80px;
+  color: #aaa;
+}
+
+.size-control input[type="range"] {
+  flex: 1;
+  accent-color: #3498db;
+  height: 6px;
+}
+
+.size-value {
+  font-size: 12px;
+  color: #888;
+  min-width: 44px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Confirmation Dialog
+   ============================================================ */
+dialog {
+  background: #16213e;
+  color: #e0e0e0;
+  border: 1px solid #3498db;
+  border-radius: 10px;
+  padding: 28px;
+  min-width: 280px;
+  text-align: center;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+dialog p {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.dialog-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.dialog-buttons .btn {
+  min-width: 100px;
+}
